@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-124451-CB03-DenserThanOddsWithoutSumsDividingProducts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3a85112459b1b3166353a19e35317b6904730d317020d71e927aeb95746bd578",
+      "source": {
+        "revision": "9a180b76a392e5c780f3d15e82d331b275fea0ae",
+        "path": "README.md",
+        "sha256": "3d536b0db5146682a7a68b3f5f3f28b2a312793df1e40af3cef57ba2163a9ea7",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Chapter 4, Unit Fractions, printed p. 37, PDF p. 33. Question asking whether the set can be substantially larger than the odd numbers.",
+        "prior_credit": "Wouter van Doorn gave an upper bound. Donald Della Pietra’s revised preprint claims a fixed positive improvement for every sufficiently large bound, which would also answer the arbitrarily-large-bound reading."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a real constant $\\varepsilon>0$ such that for arbitrarily large positive integers $N$, there is an admissible set $A$ with $|A|\\ge (\\tfrac12+\\varepsilon)N$?",
+          "title": "Can sets whose distinct pairs have sums that do not divide their products be denser than the odd numbers?",
+          "value": "The formalization specifies a uniform improvement over half and makes explicit the quantifier on the interval bounds and the distinctness of the tested pair."
+        },
+        "zh": {
+          "statement": "是否存在固定的实数 $\\varepsilon>0$，使得对无穷多个正整数 $N$，都能找到满足条件的集合 $A$，且 $|A|\\ge (\\tfrac12+\\varepsilon)N$？",
+          "title": "互异元素之和不整除乘积的集合能否比奇数更密集？",
+          "value": "形式化固定超过二分之一的统一幅度，并明确区间上界的量词和待检验元素对的互异条件。"
+        }
+      }
+    }
+  }
 }
