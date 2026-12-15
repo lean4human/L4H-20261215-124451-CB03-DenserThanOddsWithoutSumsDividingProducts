@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N=0 时只有空集且下界为零，但它仅可用于 N₀=0。对任意下界 N₀ 应用命题于 max(1,N₀) 便得到正 N。反过来，正整数上的无界见证也满足自然数下界 0。若把固定正增量写成严格大于，现有的非严格不等式可通过把 ε 减半达到严格下界。严格不等式也直接给出原式所需的非严格下界。",
+      "clause": "density-quantifiers",
+      "conclusion": "对同一个 ε>0 和每个下界 N₀，都能取 N≥N₀ 与允许集合 A，使 |A|≥(1/2+ε)N。Della Pietra 的定理 1.1 另称存在门槛 T 使上式对所有 N≥T 有见证，取 N=max(1,N₀,T) 即推出本条。",
+      "definitions": "冻结题面以 |A| 表示集合元素个数，Lean 用 A.card 给出该自然数。N 和 A.card 强制转换为实数，因而 1/2 是实数的一半，乘积表示完整的实数密度下界。",
+      "dependencies": "此片段使用 Mathlib 的自然数序、实数运算、自然数到实数的转换和 Finset.card。冻结声明为闭合命题，只用这些数学定义表达弱式。推导充分大版本到弱式只需要自然数可取两个下界的最大值。",
+      "hypotheses": "Lean 的 0 < ε 对应题面要求的正增量。N₀≤N 实现任意给定的下界，随后两个合取项要求 A 是闭区间 [1,N] 的子集且满足互异对条件。对每个 N₀ 只需一个合格 N。",
+      "nonvacuity": "对每个正 N，奇数集基数是 ⌈N/2⌉，其基数超过 N/2 的量最多为 1/2。任意固定 ε>0 在 N>1/(2ε) 时要求更大的超额，也排除了仅用少数小 N 的见证来满足全称下界。",
+      "quantifiers": "冻结英文题面的 arbitrarily large 和中文题面的无穷多个在正整数上等价，因为每个有界正整数集合都有限。Lean 先存在量化实数 ε，再对所有自然数 N₀ 要求存在 N≥N₀ 和 A。ε 对全部 N₀ 相同，A 可随 N 改变。",
+      "scope_and_credit": "第一问由 Paul Erdős 和 Ronald L. Graham 在《Old and new problems and results in combinatorial number theory》刊本第 37 页提出。冻结稿将其定量化为无界上界的版本。Donald Della Pietra 的修订预印本《A positive-density improvement over the odd numbers in Erdős Problem 327》定理 1.1 以最大基数 f₁(N) 给出充分大时的主张，作者在摘要说明构造沿用了 Will Sawin 按质因子总数定向的方法。这里核对的是预印本所陈述的结果及其署名。预印本见 https://github.com/donalddellapietra/erdos-327-proof/blob/a7201442f71af90a8e7b930f993c8eec69f685cf/erdos-327-positive-density-della-pietra.pdf。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a=b 时蕴含的前件为假，等元对不作检验。若纳入自配对，正偶数 a 会因 2a∣a² 而被排除，说明互异条件会改变问题。N=0 的闭区间为空。A 为空或只含一个元素时互异对约束自动成立。",
+      "clause": "distinct-pair-admissibility",
+      "conclusion": "任何满足前提的互异元素对都没有自然数 t 使 ab=(a+b)t。这个条件与区间约束一起刻画密度条款所用的允许集合。",
+      "definitions": "Finset.Icc 1 N 是所有满足 1≤n≤N 的自然数构成的有限集合。此处 a+b∣a*b 表示存在自然数 t 使 a*b=(a+b)t，Lean 对该命题取否定。由于 a、b 都为正，该整除恰对应 1/a+1/b 为一个单位分数。",
+      "dependencies": "片段依赖 Mathlib 的自然数加法、乘法和整除，以及 Finset 的闭区间、包含关系与成员关系。识别成单位分数用到的是恒等式 1/a+1/b=(a+b)/(ab) 及区间给出的正性。",
+      "hypotheses": "Lean 先要求 A⊆Finset.Icc 1 N，再以 a∈A、b∈A、a≠b 为检验前提。它对应冻结稿定义和索引明确的 a≠b。正性来自区间下端 1，且单位分数的分母 t 不必属于 A。",
+      "nonvacuity": "条件允许 N=3 时的 {1,3}，因为 4 不整除 3。它排除 N=6 时的 {3,6}，因为 9 整除 18。对所有 N，任意两个奇数的和为偶数而积为奇数，所以奇数基准确实满足同一个条件。",
+      "quantifiers": "冻结定义要求对集合中任意两个不同元素检验。Lean 对所有 a∈A 和 b∈A 全称量化，并在 a≠b 时施加不整除条件。和与积均对称，对两个次序作相同检验与对每个无序互异对检验等价。",
+      "scope_and_credit": "原刊第 37 页第一问使用 a+b∤ab 的条件，Erdős Problems 索引明确补出互异。索引同时归功 Wouter van Doorn 给出使互异违例必出现的上界。Della Pietra 定理 1.1 采用相同的互异对定义。Sawin 的正密度构造针对乘积带因子 2 的第二问。索引见 https://www.erdosproblems.com/327。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d599e0613142c9d6f3168ff11a6a9d76e8ee5e6403aeaf484048b4d84b17fe3c",
+  "repository": "lean4human/L4H-20261215-124451-CB03-DenserThanOddsWithoutSumsDividingProducts",
+  "reviewer_operation": "site-review--ucKeXoiTNTjRIWkvJPMqqpP86mAKbUE8sScBnn48eg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊第 37 页 PDF 第 33 页先从单位分数得到整除条件，再问集合能否“substantially more than the odd numbers”。该句未指定任意大或充分大的量词，且第一问的 x、y 写法未显式限定互异。T. F. Bloom 的 Erdős Problems 第 327 题第一问明确写出 a≠b 和 a+b∤ab，给出了冻结稿采用互异条件的依据。冻结双语稿补出统一的 ε>0 和无界的正整数上界，两个连续锚点覆盖基数目标、变量范围与允许集合的全部条件。原刊紧随其后的是 a+b∤2ab 和 |A|=o(N) 的第二问。Della Pietra 修订预印本定理 1.1 给出了另一条文献证据，声称固定增量适用于每个充分大的 N。给定任意下界，选取它与定理门槛的较大值即可得到冻结弱式所需见证。来源见 https://www.erdosproblems.com/327 和 https://github.com/donalddellapietra/erdos-327-proof/blob/a7201442f71af90a8e7b930f993c8eec69f685cf/erdos-327-positive-density-della-pietra.pdf。",
+  "source_digest": "8651c0feb83031501827930b3607b5c490973f6c1545f9b6f90806e4cd837f2c",
+  "target_id": "proposition"
+}
