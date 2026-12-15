@@ -1,0 +1,82 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a real constant $\\varepsilon>0$ such that for arbitrarily large positive integers $N$, there is an admissible set $A$ with $|A|\\ge (\\tfrac12+\\varepsilon)N$?",
+      "id": "density-quantifiers",
+      "lean_fragment": "∃ ε : ℝ, 0 < ε ∧\n  ∀ N₀ : ℕ, ∃ N : ℕ, N₀ ≤ N ∧\n    ∃ A : Finset ℕ,\n      A ⊆ Finset.Icc 1 N ∧\n      (∀ a ∈ A, ∀ b ∈ A, a ≠ b → ¬ (a + b ∣ a * b)) ∧\n      (1 / 2 + ε) * (N : ℝ) ≤ (A.card : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $N$, a set $A\\subseteq\\{1,\\ldots,N\\}$ is admissible if every pair of distinct elements $a,b\\in A$ satisfies $a+b\\nmid ab$.",
+      "id": "distinct-pair-admissibility",
+      "lean_fragment": "A ⊆ Finset.Icc 1 N ∧\n      (∀ a ∈ A, ∀ b ∈ A, a ≠ b → ¬ (a + b ∣ a * b))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-db8d55f27ae54da1d40d0a380bf1cf36369a4eeb",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks whether one fixed gain over one half is attainable at arbitrarily large interval bounds. It specifies the interval, the distinct pairs to test, and the required size of the set.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question. Wouter van Doorn gave an upper bound. In his revised preprint A positive-density improvement over the odd numbers in Erdős Problem 327, Donald Della Pietra claims a positive answer for every sufficiently large interval bound, building on Will Sawin’s method of counting prime factors.",
+      "motivation": "The sum of two unit fractions is again a unit fraction precisely when the sum of their positive denominators divides their product. Odd denominators avoid this divisibility because their sum is even and their product is odd. The question is whether a set can beat the density of the odd numbers by a fixed amount.",
+      "statement": "Does there exist a real constant $\\varepsilon>0$ such that for arbitrarily large positive integers $N$, there is an admissible set $A$ with $|A|\\ge (\\tfrac12+\\varepsilon)N$?",
+      "title": "Can sets whose distinct pairs have sums that do not divide their products be denser than the odd numbers?"
+    },
+    "zh": {
+      "contribution": "形式化询问能否在任意大的区间上界处取得超过二分之一的同一个正增量。它明确给出区间、需要检验的互异元素对和集合大小下界。",
+      "credit": "保罗·埃尔德什和罗纳德·L. 格雷厄姆提出这一问题，Wouter van Doorn 给出了上界。Donald Della Pietra 在修订预印本《埃尔德什问题第 327 题中超越奇数的正密度增量》中声称，对每个充分大的区间上界都能取得固定的正增量。他的构造沿用了 Will Sawin 按质因子总数处理的思路。",
+      "motivation": "两个单位分数之和仍是单位分数，当且仅当它们的正整数分母之和整除分母之积。两个奇数的和为偶数、积为奇数，因此区间内的奇数可以同时保留。题目问能否找到密度比奇数集高出固定幅度的允许集合。",
+      "statement": "是否存在固定的实数 $\\varepsilon>0$，使得对无穷多个正整数 $N$，都能找到满足条件的集合 $A$，且 $|A|\\ge (\\tfrac12+\\varepsilon)N$？",
+      "title": "互异元素之和不整除乘积的集合能否比奇数更密集？"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-124451-CB03-DenserThanOddsWithoutSumsDividingProducts",
+  "review_scope": {
+    "boundary_cases": "自由下界 N₀ 可以取 0。N=0 时区间为空，密度不等式化为 0≤0。任意正下界仍须另有见证，约束下界至少为 1 即恢复题面的正整数范围。空集和单元素集合的互异对条件自动成立，前者在 N>0 时达不到基数下界。",
+    "correspondence": {
+      "conclusion": "在每个下界 N₀ 之上或处于该下界的某个 N，存在允许集合 A，其基数至少为 (1/2+ε)N。ε 在所有见证之间固定，N 和 A 可随 N₀ 变化。",
+      "correspondence": "双语稿的密度要求对应 Lean 的实数不等式 (1 / 2 + ε) * (N : ℝ) ≤ (A.card : ℝ)。Lean 用对每个下界都能找到见证来表达无界性。取下界 max(1,N₀) 就得到正整数见证。",
+      "definitions": "允许集合是从 1 到 N 的整数中选出的有限子集。对每个互异元素对 a、b，自然数 a+b 不整除自然数 ab。Lean 的 Finset.Icc 1 N 包含两个端点，Finset.card 数每个元素一次。",
+      "hypotheses": "先取一个正实数 ε。对任意自然数下界 N₀，见证 N 必须满足 N₀≤N，见证 A 必须包含在闭区间 [1,N]，且每个互异元素对都满足不整除条件。",
+      "reviewer": "site-review--ucKeXoiTNTjRIWkvJPMqqpP86mAKbUE8sScBnn48eg",
+      "scope": "审查对象为 E327 第一问的固定弱式。原刊的定性措辞留有渐近量词的选择。Della Pietra 修订预印本定理 1.1 另给出充分大时成立的主张。乘积带因子 2 的第二问属于另一个命题。",
+      "source_statement": "Erdős 与 Graham 在 1980 年原刊第 37 页问这样的集合能否比奇数集大得多。Erdős Problems 第 327 题第一问明确检验互异元素。冻结英文稿选用任意大的正整数上界，中文稿的无穷多个正整数上界与之等价。"
+    },
+    "dependencies": "冻结 Lean 文件从 Mathlib 取得实数、自然数、有限集、闭区间、整除和强制转换的定义与记号。其命题中没有外部定理作为假设。原刊和索引提供题意，预印本提供额外归功与更强量词的文献证据。",
+    "domains": "ε 属于实数，N₀、N 和 A 的元素属于自然数。区间下端 1 使 A 的元素为正整数。整除在自然数中判断，集合基数和 N 转为实数后比较。",
+    "nonvacuity": "因为偶数不能整除奇数，区间内全部奇数构成允许集合，基数为 ⌈N/2⌉。它比 N/2 多至多 1/2 个元素，而目标的固定增量要求多出 εN 个元素。N>1/(2ε) 时奇数集本身达不到目标。",
+    "preparer": "site-publication-db8d55f27ae54da1d40d0a380bf1cf36369a4eeb",
+    "reviewer": "site-review--ucKeXoiTNTjRIWkvJPMqqpP86mAKbUE8sScBnn48eg",
+    "source_sha256": "8651c0feb83031501827930b3607b5c490973f6c1545f9b6f90806e4cd837f2c",
+    "target_digest": "3a85112459b1b3166353a19e35317b6904730d317020d71e927aeb95746bd578"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Chapter 4, Unit Fractions, printed p. 37, PDF p. 33. Question asking whether the set can be substantially larger than the odd numbers.",
+    "path": "README.md",
+    "prior_credit": "Wouter van Doorn gave an upper bound. Donald Della Pietra’s revised preprint claims a fixed positive improvement for every sufficiently large bound, which would also answer the arbitrarily-large-bound reading.",
+    "revision": "db8d55f27ae54da1d40d0a380bf1cf36369a4eeb",
+    "sha256": "8651c0feb83031501827930b3607b5c490973f6c1545f9b6f90806e4cd837f2c"
+  },
+  "source_digest": "8651c0feb83031501827930b3607b5c490973f6c1545f9b6f90806e4cd837f2c",
+  "sources": {
+    "README.md": {
+      "sha256": "8651c0feb83031501827930b3607b5c490973f6c1545f9b6f90806e4cd837f2c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ ε : ℝ, 0 < ε ∧\n  ∀ N₀ : ℕ, ∃ N : ℕ, N₀ ≤ N ∧\n    ∃ A : Finset ℕ,\n      A ⊆ Finset.Icc 1 N ∧\n      (∀ a ∈ A, ∀ b ∈ A, a ≠ b → ¬ (a + b ∣ a * b)) ∧\n      (1 / 2 + ε) * (N : ℝ) ≤ (A.card : ℝ)\n)\n",
+    "state": "preparing",
+    "target_digest": "3a85112459b1b3166353a19e35317b6904730d317020d71e927aeb95746bd578"
+  },
+  "target_id": "proposition"
+}
